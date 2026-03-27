@@ -29,4 +29,3 @@ backend/debug_last_brief.json
 backend/*.log
 *.log
 *.mp4
-frontend/.agents/
