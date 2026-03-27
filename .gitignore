@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+.venv/
+venv/
+
+# Node / frontend
+node_modules/
+frontend/dist/
+
+# Env files / secrets
+.env
+*.env
+backend/.env
+frontend/.env
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Runtime/generated artifacts
+frontend/public/audio/
+frontend/public/video/
+backend/debug_last_brief.json
+backend/*.log
+*.log
+*.mp4
+frontend/.agents/
