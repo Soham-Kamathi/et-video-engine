@@ -11,6 +11,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from routers.video import router as video_router
+from routers.marketgpt import router as marketgpt_router
 
 load_dotenv()
 
@@ -34,6 +35,7 @@ app.add_middleware(
 
 # ── Routers ───────────────────────────────────────────────────────────────────
 app.include_router(video_router)
+app.include_router(marketgpt_router)
 
 
 @app.get("/")

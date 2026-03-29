@@ -8,3 +8,5 @@ sse-starlette==2.1.0
 pydantic==2.7.1
 lxml==5.2.1
 json-repair==0.39.1
+edge-tts
+mutagen

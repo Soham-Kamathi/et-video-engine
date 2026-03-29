@@ -6,6 +6,7 @@ import VideoPlayer   from './components/VideoPlayer'
 import { generateVideo } from './api/videoApi'
 import { usePlayback } from './hooks/usePlayback'
 import { useVoiceover } from './hooks/useVoiceover'
+import MarketGPT from './pages/MarketGPT'
 
 // ── Helpers ────────────────────────────────────────────────────────────────
 
@@ -25,6 +26,7 @@ function Clock() {
 // ── Main App ───────────────────────────────────────────────────────────────
 
 export default function App() {
+  const [activeTab, setActiveTab] = useState('video')
   const [config, setConfig] = useState({
     apiKey:   '',
     url:      '',
@@ -136,8 +138,25 @@ export default function App() {
           </span>
           <span className="font-mono text-[9px] text-muted border border-border
                            px-[6px] py-[2px] rounded-[3px] tracking-[0.5px]">
-            AI VIDEO ENGINE v1.0
+            AI ENGINE v2.0
           </span>
+          
+          <div className="ml-8 flex bg-subtle border border-border rounded-full p-1 shadow-inner">
+            <button 
+              onClick={() => { setActiveTab('video'); voiceover.stop(); pb.reset(); }}
+              className={`text-[12px] px-4 py-1.5 rounded-full transition-all tracking-wide 
+                ${activeTab === 'video' ? 'bg-amber text-black font-bold shadow-sm cursor-default' : 'text-muted hover:text-white cursor-pointer'}`}
+            >
+              Video Maker
+            </button>
+            <button 
+              onClick={() => { setActiveTab('chat'); voiceover.stop(); pb.reset(); }}
+              className={`text-[12px] px-4 py-1.5 rounded-full transition-all tracking-wide 
+                ${activeTab === 'chat' ? 'bg-amber text-black font-bold shadow-sm cursor-default' : 'text-muted hover:text-white cursor-pointer'}`}
+            >
+              MarketGPT
+            </button>
+          </div>
         </div>
         <div className="flex items-center gap-4 font-mono text-[11px] text-muted">
           <span className="w-[6px] h-[6px] rounded-full bg-green shadow-[0_0_6px_#1fd97a] animate-pulse inline-block" />
@@ -147,6 +166,7 @@ export default function App() {
       </header>
 
       {/* Body */}
+      {activeTab === 'video' ? (
       <div className="grid grid-cols-[1fr_300px] min-h-[calc(100vh-57px)]">
 
         {/* Left Panel */}
@@ -189,6 +209,9 @@ export default function App() {
           }}
         />
       </div>
+      ) : (
+        <MarketGPT config={config} onBack={() => setActiveTab('video')} />
+      )}
 
     </div>
   )
